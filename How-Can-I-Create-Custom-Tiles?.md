@@ -1,6 +1,6 @@
-# How Can I Create Custom Tiles?
-
 Creating custom .mbtiles for a mapping library like [Leaflet](https://leafletjs.com/) to consume may seem daunting, but there are many tools available to make the process easy and painless.
+
+## Steps
 
 The steps below outline how to create custom vector tiles for a particular use case: taking lat/lng coordinates that correspond to polygons, converting that to a custom map layer of shapes, merging that with an existing base map, and creating a new .mbtiles layer.
 
