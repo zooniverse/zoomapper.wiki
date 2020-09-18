@@ -11,7 +11,7 @@ The steps below outline how to create custom vector tiles for a particular use c
 1. Use Tippecanoe’s [tile-join](https://github.com/mapbox/tippecanoe#tile-join) to merge tiles created in step 2 above with base map tiles downloaded in step 3
 1. You can edit joined tiles from the previous step using [Mapbox studio](https://studio.mapbox.com/) (login required).
     - This allows you to edit all aspects of the map, including what layers are visible and the colors of different items on the map
-    - Once you're satisfied with how the tiles look, export them from Mapbox studio
+    - Once you're satisfied with how the tiles look, export them from Mapbox studio (from header, select "Styles", choose your style, then click "Share" at the top, then scroll down to download the .zip).
 1. Test out your .mbtiles using [tileserver-gl](https://github.com/maptiler/tileserver-gl)
     - I recommend using the command-line tool to test everything looks as expected.
     - You can also use this tool to make sure your .mbtiles appear as expected for any other steps in this process
