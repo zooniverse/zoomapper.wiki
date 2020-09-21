@@ -5,7 +5,8 @@ Creating custom .mbtiles for a mapping library like [Leaflet](https://leafletjs.
 The steps below outline how to create custom vector tiles for a particular use case: taking lat/lng coordinates that correspond to polygons, converting that to a custom map layer of shapes, merging that with an existing base map, and creating a new .mbtiles layer.
 
 1. (If converting data into vector shapes) Parse lat/lng data into GeoJSON using a script
-1. Convert GeoJSON from previous step into MbTiles with [Tippecanoe](https://github.com/mapbox/tippecanoe) 
+1. Convert GeoJSON from previous step into MbTiles with [Tippecanoe](https://github.com/mapbox/tippecanoe)  
+  Command will probably look something like `tippecanoe -o Kelp.mbtiles coordinates.json`. Keep in mind, the name of the output mbtiles file will determine the layer name of the coordinates from the first step
 1. Download base map tiles from [OpenMapTiles](https://openmaptiles.com/downloads/planet/)
     - As of this writing, base map layers are free to download for open-source projects, and are otherwise available for purchase
 1. Use Tippecanoe’s [tile-join](https://github.com/mapbox/tippecanoe#tile-join) to merge tiles created in step 2 above with base map tiles downloaded in step 3
