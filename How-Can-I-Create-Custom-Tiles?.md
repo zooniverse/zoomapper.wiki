@@ -9,10 +9,9 @@ The steps below outline how to create custom vector tiles for a particular use c
   Command will probably look something like `tippecanoe -o Kelp.mbtiles Kelp.json`. Keep in mind, the name of the JSON file will determine the layer name of the coordinates from the first step
 1. Download base map tiles from [OpenMapTiles](https://openmaptiles.com/downloads/planet/)
     - As of this writing, base map layers are free to download for open-source projects, and are otherwise available for purchase
+1. Filter out unnecessary laters (optional)  
+    - You can use [tile-join](https://github.com/mapbox/tippecanoe#tile-join) to remove unwanted layers from a tileset. Ex: Use [tileserver-gl](https://github.com/maptiler/tileserver-gl) to examine your downloaded tiles (`tileserver-gl downloaded.mbtiles`). Looking at the "data" option, you may notice many unnecessary layers in that tile set. Let's say you only want to retain the "water" layer. You can do this with the `tile-join -l water -o filtered.mbtiles downloaded.mbtiles` command, which will create a new tile set with only the "water" layer.
 1. Use Tippecanoe’s [tile-join](https://github.com/mapbox/tippecanoe#tile-join) to merge tiles created in step 2 above with base map tiles downloaded in step 3
-1. You can edit joined tiles from the previous step using [Mapbox studio](https://studio.mapbox.com/) (login required).
-    - This allows you to edit all aspects of the map, including what layers are visible and the colors of different items on the map
-    - Once you're satisfied with how the tiles look, export them from Mapbox studio (from header, select "Styles", choose your style, then click "Share" at the top, then scroll down to download the .zip).
 1. Test out your .mbtiles using [tileserver-gl](https://github.com/maptiler/tileserver-gl)
     - I recommend using the command-line tool to test everything looks as expected.
     - You can also use this tool to make sure your .mbtiles appear as expected for any other steps in this process
@@ -20,3 +19,5 @@ The steps below outline how to create custom vector tiles for a particular use c
 ## Additional Info:
 - [Custom Vector Tiles from GeoJSON](https://openmaptiles.org/docs/generate/custom-vector-from-shapefile-geojson/)
     - More info about creating custom vector and raster tiles available at the link above
+- [Mapbox studio](https://studio.mapbox.com/) (login required)  
+    - Great resource with some tools that allow editing map styles. Might not be helpful for this project, but a good resource nonetheless
