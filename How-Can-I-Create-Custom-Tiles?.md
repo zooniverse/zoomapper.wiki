@@ -12,6 +12,7 @@ The steps below outline how to create custom vector tiles for a particular use c
 1. Filter out unnecessary laters (optional)  
     - You can use [tile-join](https://github.com/mapbox/tippecanoe#tile-join) to remove unwanted layers from a tileset. Ex: Use [tileserver-gl](https://github.com/maptiler/tileserver-gl) to examine your downloaded tiles (`tileserver-gl downloaded.mbtiles`). Looking at the "data" option, you may notice many unnecessary layers in that tile set. Let's say you only want to retain the "water" layer. You can do this with the `tile-join -l water -o filtered.mbtiles downloaded.mbtiles` command, which will create a new tile set with only the "water" layer.
 1. Use Tippecanoe’s [tile-join](https://github.com/mapbox/tippecanoe#tile-join) to merge tiles created in step 2 above with base map tiles downloaded in step 3
+    - TODO: the `tile-join` command causes the vector layer created from GeoJSON to only be visible at certain zoom levels. Still trying to figure out what is causing this.
 1. Test out your .mbtiles using [tileserver-gl](https://github.com/maptiler/tileserver-gl)
     - I recommend using the command-line tool to test everything looks as expected.
     - You can also use this tool to make sure your .mbtiles appear as expected for any other steps in this process
